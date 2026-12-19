@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Merry Christmas • Gửi em yêu</title>
+    <meta
+      name="description"
+      content="Một góc Giáng sinh ấm áp lưu giữ những tấm ảnh kỷ niệm và lời chúc yêu thương."
+    />
+    <meta name="theme-color" content="#2b080d" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Canvas tuyết rơi & bụi vàng lấp lánh -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Ánh sáng bokeh ấm nền -->
+    <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--mid" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--low" aria-hidden="true"></div>
+
+    <main>
+      <!-- TRANG 1: MỞ ĐẦU -->
+      <div class="page-view page-view--home is-active" data-page="home" id="page-home">
+        <section class="hero" id="hero">
+          <div class="container hero-inner">
+            <p class="hero-badge reveal" id="hero-badge">Giáng Sinh An Lành • 2026</p>
+            <h1 class="hero-title reveal" id="hero-title">Merry Christmas</h1>
+            <p class="hero-subtitle reveal" id="hero-subtitle">Gửi người con gái anh thương nhất</p>
+            <p class="hero-message reveal" id="hero-message"></p>
+
+            <!-- Ngày yêu nhau (tự ẩn nếu không dùng) -->
+            <div class="meta-pills reveal" id="meta-pills" aria-live="polite">
+              <div class="meta-pill" id="anniversary-pill" hidden>
+                <span class="meta-pill__label">Bên nhau</span>
+                <span class="meta-pill__value" id="anniversary-value">--</span>
+              </div>
+            </div>
+
+            <div class="hero-cta reveal">
+              <a href="#memories" class="btn btn-gold" data-go-page="memories">
+                <span>Ngắm cây thông kỷ niệm</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Dải ảnh xem trước nhỏ xòe nhẹ dưới Hero -->
+          <div class="hero-preview-strip container reveal" id="hero-preview-strip" aria-label="Xem nhanh kỷ niệm"></div>
+        </section>
+      </div>
+
+      <!-- TRANG 2: CÂY THÔNG & ALBUM KỶ NIỆM -->
+      <div class="page-view page-view--memories" data-page="memories" id="page-memories" hidden>
+        <section class="section tree-section" id="tree-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="section-eyebrow">Góc nhỏ lấp lánh</span>
+            <h2>Cây thông kỷ niệm của tụi mình</h2>
+            <p>
+              Mỗi khung ảnh treo trên tán thông là một mẩu ký ức ấm áp. Em chạm vào từng tấm ảnh để phóng to và đọc lời nhắn anh gửi nhé.
+            </p>
+          </div>
+
+          <div class="tree-stage reveal">
+            <div class="tree-wrapper" id="tree-wrapper">
+              <!-- Hình vẽ cây thông SVG sang trọng, ấm áp -->
+              <svg class="tree-svg" viewBox="0 0 600 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cây thông Giáng sinh trang trí đèn vàng và ảnh kỷ niệm">
+                <defs>
+                  <linearGradient id="firDark" x1="300" y1="60" x2="300" y2="620" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1d563f" />
+                    <stop offset="55%" stop-color="#113829" />
+                    <stop offset="100%" stop-color="#0b241a" />
+                  </linearGradient>
+                  <linearGradient id="firMid" x1="300" y1="90" x2="300" y2="600" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#276b4f" />
+                    <stop offset="100%" stop-color="#0f3425" />
+                  </linearGradient>
+                  <linearGradient id="trunkGrad" x1="270" y1="590" x2="330" y2="670" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#5d3622" />
+                    <stop offset="100%" stop-color="#381d10" />
+                  </linearGradient>
+                  <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f8e3a8" />
+                    <stop offset="50%" stop-color="#d49f4c" />
+                    <stop offset="100%" stop-color="#f4dca0" />
+                  </linearGradient>
+                  <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.75" />
+                    <stop offset="50%" stop-color="#dfa94f" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#dfa94f" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#d9a552" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#d9a552" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Ánh hắt dưới chân cây thông -->
+                <ellipse cx="300" cy="668" rx="220" ry="38" fill="url(#floorGlow)" />
+
+                <!-- Thân cây -->
+                <rect x="272" y="585" width="56" height="82" rx="8" fill="url(#trunkGrad)" />
+
+                <!-- Thảm tuyết nhẹ dưới chân cây -->
+                <ellipse cx="300" cy="668" rx="168" ry="20" fill="#fbf3e6" opacity="0.14" />
+
+                <!-- Tầng tán thông 4 (dưới cùng) -->
+                <path
+                  d="M300 325 C250 400, 155 485, 65 568 C145 612, 225 604, 300 598 C375 604, 455 612, 535 568 C445 485, 350 400, 300 325 Z"
+                  fill="url(#firDark)"
+                />
+                <path
+                  d="M300 330 C252 405, 165 488, 92 556 C165 585, 240 578, 300 574 C360 578, 435 585, 508 556 C435 488, 348 405, 300 330 Z"
+                  fill="url(#firMid)"
+                  opacity="0.55"
+                />
+
+                <!-- Tầng tán thông 3 -->
+                <path
+                  d="M300 225 C256 298, 178 378, 108 450 C180 486, 245 478, 300 474 C355 478, 420 486, 492 450 C422 378, 344 298, 300 225 Z"
+                  fill="url(#firDark)"
+                />
+                <path
+                  d="M300 230 C258 298, 186 376, 128 438 C192 465, 248 458, 300 454 C352 458, 408 465, 472 438 C414 376, 342 298, 300 230 Z"
+                  fill="url(#firMid)"
+                  opacity="0.6"
+                />
+
+                <!-- Tầng tán thông 2 -->
+                <path
+                  d="M300 138 C264 205, 205 276, 152 338 C208 368, 258 362, 300 359 C342 362, 392 368, 448 338 C395 276, 336 205, 300 138 Z"
+                  fill="url(#firDark)"
+                />
+                <path
+                  d="M300 144 C266 206, 212 272, 168 328 C218 351, 260 345, 300 342 C340 345, 382 351, 432 328 C388 272, 334 206, 300 144 Z"
+                  fill="url(#firMid)"
+                  opacity="0.68"
+                />
+
+                <!-- Tầng tán thông 1 (đỉnh) -->
+                <path
+                  d="M300 72 C274 128, 232 186, 194 236 C234 260, 270 256, 300 254 C330 256, 366 260, 406 236 C368 186, 326 128, 300 72 Z"
+                  fill="url(#firDark)"
+                />
+                <path
+                  d="M300 78 C277 128, 240 184, 210 226 C244 246, 272 243, 300 240 C328 243, 356 246, 390 226 C360 184, 323 128, 300 78 Z"
+                  fill="url(#firMid)"
+                  opacity="0.72"
+                />
+
+                <!-- Dây đèn vàng quấn mềm mại quanh tán thông -->
+                <path
+                  d="M235 190 Q300 228 368 186"
+                  stroke="#e8c373"
+                  stroke-width="2"
+                  stroke-opacity="0.58"
+                  fill="none"
+                />
+                <path
+                  d="M178 308 Q300 364 422 298"
+                  stroke="#e8c373"
+                  stroke-width="2.2"
+                  stroke-opacity="0.58"
+                  fill="none"
+                />
+                <path
+                  d="M134 426 Q300 494 466 416"
+                  stroke="#e8c373"
+                  stroke-width="2.4"
+                  stroke-opacity="0.58"
+                  fill="none"
+                />
+                <path
+                  d="M95 544 Q300 612 505 536"
+                  stroke="#e8c373"
+                  stroke-width="2.5"
+                  stroke-opacity="0.52"
+                  fill="none"
+                />
+
+                <!-- Hộp quà dưới gốc thông -->
+                <g transform="translate(154, 608)">
+                  <rect width="74" height="58" rx="6" fill="#8f1826" />
+                  <rect x="31" width="12" height="58" fill="url(#goldGrad)" opacity="0.9" />
+                  <rect y="23" width="74" height="11" fill="url(#goldGrad)" opacity="0.9" />
+                  <path d="M37 2 Q20 -16 18 0 Q26 8 37 2 Z" fill="url(#goldGrad)" />
+                  <path d="M37 2 Q54 -16 56 0 Q48 8 37 2 Z" fill="url(#goldGrad)" />
+                </g>
+                <g transform="translate(366, 616)">
+                  <rect width="62" height="50" rx="5" fill="#d8b068" />
+                  <rect x="26" width="10" height="50" fill="#7c1420" />
+                  <rect y="20" width="62" height="9" fill="#7c1420" />
+                  <path d="M31 2 Q18 -13 16 0 Q22 6 31 2 Z" fill="#9a1b2a" />
+                  <path d="M31 2 Q44 -13 46 0 Q40 6 31 2 Z" fill="#9a1b2a" />
+                </g>
+                <g transform="translate(220, 628)">
+                  <rect width="48" height="38" rx="5" fill="#fbf3e6" />
+                  <rect x="20" width="8" height="38" fill="#8f1826" />
+                  <rect y="15" width="48" height="7" fill="#8f1826" />
+                </g>
+
+                <!-- Quả châu nhỏ điểm xuyết -->
+                <g class="svg-baubles">
+                  <circle cx="255" cy="195" r="7" fill="#a81c2c" />
+                  <circle cx="348" cy="176" r="6" fill="url(#goldGrad)" />
+                  <circle cx="215" cy="316" r="8" fill="url(#goldGrad)" />
+                  <circle cx="395" cy="296" r="7.5" fill="#9c1a2a" />
+                  <circle cx="176" cy="436" r="8.5" fill="#a81c2c" />
+                  <circle cx="430" cy="422" r="8" fill="url(#goldGrad)" />
+                  <circle cx="132" cy="542" r="8" fill="url(#goldGrad)" />
+                  <circle cx="472" cy="532" r="8.5" fill="#9e1b2b" />
+                </g>
+
+                <!-- Ngôi sao đỉnh cây -->
+                <circle cx="300" cy="56" r="64" fill="url(#starGlow)" />
+                <path
+                  class="tree-star"
+                  d="M300 20 L310 44 L336 46 L316 63 L322 89 L300 75 L278 89 L284 63 L264 46 L290 44 Z"
+                  fill="url(#goldGrad)"
+                  stroke="#fff5d6"
+                  stroke-width="1"
+                />
+              </svg>
+
+              <!-- Lớp bóng đèn LED nhấp nháy bằng HTML/CSS -->
+              <div class="tree-lights" id="tree-lights" aria-hidden="true"></div>
+
+              <!-- Lớp khung ảnh kỷ niệm treo trên cây thông -->
+              <div class="tree-ornaments" id="tree-ornaments" aria-label="Ảnh kỷ niệm treo trên cây thông"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHẦN 3: ALBUM ẢNH POLAROID & XEM PHÓNG TO -->
+      <section class="section album-section" id="album-section" aria-label="Album ảnh Polaroid">
+        <div class="container">
+          <!-- Thông báo khi có ảnh xem thử tạm thời -->
+          <div class="preview-banner" id="preview-banner" hidden>
+            <p>
+              Đang hiển thị <strong id="preview-count">0</strong> ảnh xem thử lưu cục bộ trên trình duyệt này. Để người yêu cũng xem được khi gửi link, hãy chép file ảnh vào thư mục <code>images/</code> và dán đoạn mã trong <strong>Tạo mã config.js</strong>.
+            </p>
+            <div class="preview-banner__actions">
+              <button type="button" class="btn btn-outline btn-xs" id="btn-clear-previews">Xóa ảnh xem thử</button>
+            </div>
+          </div>
+
+          <!-- Lưới ảnh Polaroid -->
+          <div class="polaroid-grid" id="polaroid-grid" aria-live="polite"></div>
+
+          <!-- Trạng thái trống khi lọc Yêu thích mà chưa thả tim -->
+          <div class="empty-state" id="empty-state" hidden>
+            <p id="empty-state-text">Chưa có ảnh nào trong mục này.</p>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-reset-filter">Xem tất cả ảnh</button>
+          </div>
+        </div>
+      </section>
+
+        <div class="page-turn-bar container">
+          <button type="button" class="btn btn-outline btn-sm" data-go-page="home">← Mở đầu</button>
+          <button type="button" class="btn btn-gold btn-sm" data-go-page="letter">Mở lá thư →</button>
+        </div>
+      </div>
+
+      <!-- TRANG 3: PHONG BÌ THƯ GIÁNG SINH -->
+      <div class="page-view page-view--letter" data-page="letter" id="page-letter" hidden>
+        <section class="section letter-section" id="letter-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="section-eyebrow">Lời nhắn mùa đông</span>
+            <h2>Một lá thư nhỏ dành riêng cho em</h2>
+            <p>Chạm vào dấu sáp vàng để mở phong bì nhé.</p>
+          </div>
+
+          <div class="envelope-stage reveal">
+            <div class="envelope-wrapper" id="envelope-wrapper">
+              <div class="envelope" id="envelope">
+                <div class="envelope-back"></div>
+                <article class="letter-paper" id="letter-paper" aria-live="polite">
+                  <div class="letter-paper__header">
+                    <span class="letter-paper__date" id="letter-date">Mùa đông 2026</span>
+                    <span class="letter-paper__ornament" aria-hidden="true">✦</span>
+                  </div>
+                  <h3 class="letter-paper__heading" id="letter-heading">Gửi em,</h3>
+                  <div class="letter-paper__body" id="letter-body"></div>
+                  <div class="letter-paper__footer">
+                    <p class="letter-paper__closing" id="letter-closing">Thương em thật nhiều,</p>
+                    <p class="letter-paper__signature" id="letter-signature">Hữu</p>
+                  </div>
+                </article>
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+                <button
+                  type="button"
+                  class="wax-seal"
+                  id="wax-seal"
+                  aria-expanded="false"
+                  aria-controls="letter-paper"
+                  aria-label="Mở thư Giáng sinh"
+                >
+                  <span id="wax-seal-text">Noel</span>
+                </button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm envelope-toggle-btn" id="btn-toggle-letter">
+              Mở lá thư
+            </button>
+          </div>
+        </div>
+      </section>
+
+        <div class="page-turn-bar container">
+          <button type="button" class="btn btn-outline btn-sm" data-go-page="memories">← Xem kỷ niệm</button>
+          <button type="button" class="btn btn-gold btn-sm" data-go-page="home">Về trang đầu</button>
+        </div>
+
+        <!-- Footer nhẹ nhàng -->
+        <footer class="site-footer">
+          <div class="container footer-inner">
+            <p class="footer-script" id="footer-script">Merry Christmas</p>
+            <p class="footer-note" id="footer-note">Làm bằng tất cả sự yêu thương • 2026</p>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <!-- LIGHTBOX XEM ẢNH PHÓNG TO -->
+    <div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+      <div class="modal-backdrop" data-close-lightbox></div>
+      <div class="lightbox-shell">
+        <div class="lightbox-topbar">
+          <span class="lightbox-counter" id="lightbox-counter">1 / 7</span>
+          <div class="lightbox-top-actions">
+            <button type="button" class="lightbox-icon-btn" id="lightbox-like" aria-pressed="false" title="Thả tim kỷ niệm" aria-label="Thả tim kỷ niệm">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+            </button>
+            <button type="button" class="lightbox-icon-btn lightbox-delete-btn" id="lightbox-delete" hidden title="Xóa ảnh xem thử này" aria-label="Xóa ảnh xem thử này">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+              </svg>
+            </button>
+            <button type="button" class="lightbox-icon-btn" id="lightbox-close" title="Đóng (Esc)" aria-label="Đóng khung xem ảnh">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Ảnh trước">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <figure class="lightbox-figure" id="lightbox-figure">
+            <div class="lightbox-frame">
+              <img id="lightbox-img" src="" alt="" />
+              <span class="lightbox-preview-badge" id="lightbox-preview-badge" hidden>Ảnh xem thử</span>
+            </div>
+            <figcaption class="lightbox-caption">
+              <div class="lightbox-caption__meta">
+                <span id="lightbox-date"></span>
+                <span class="meta-dot" aria-hidden="true">•</span>
+                <span id="lightbox-tag"></span>
+              </div>
+              <h3 id="lightbox-title"></h3>
+              <p id="lightbox-desc"></p>
+            </figcaption>
+          </figure>
+
+          <button type="button" class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Ảnh tiếp theo">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox-thumbs" id="lightbox-thumbs" aria-label="Danh sách ảnh thu nhỏ"></div>
+      </div>
+    </div>
+
+    <!-- HỘP THOẠI THÊM ẢNH TỪ MÁY ĐỂ XEM THỬ -->
+    <div class="modal dialog-modal" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title" hidden>
+      <div class="modal-backdrop" data-close-upload></div>
+      <div class="dialog-card">
+        <div class="dialog-header">
+          <div>
+            <h3 id="upload-modal-title">Chọn ảnh từ máy để xem thử</h3>
+            <p class="dialog-sub">Ảnh sẽ được treo ngay lên cây thông và hiển thị trong album Polaroid.</p>
+          </div>
+          <button type="button" class="icon-btn icon-btn--dark" id="btn-close-upload" aria-label="Đóng hộp thoại">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <label class="dropzone" id="upload-dropzone" for="photo-file-input">
+          <input type="file" id="photo-file-input" accept="image/*" multiple hidden />
+          <span class="dropzone-icon" aria-hidden="true">✦</span>
+          <strong id="dropzone-label">Kéo thả ảnh vào đây hoặc nhấn để chọn</strong>
+          <span class="dropzone-hint">Hỗ trợ JPG, PNG, WebP (có thể chọn nhiều ảnh cùng lúc)</span>
+        </label>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Tiêu đề gợi nhớ (tùy chọn)</span>
+            <input type="text" id="upload-title" maxlength="60" placeholder="Ví dụ: Buổi hẹn đầu tiên" />
+          </label>
+          <label class="field">
+            <span>Ngày / dịp kỷ niệm (tùy chọn)</span>
+            <input type="text" id="upload-date" maxlength="32" placeholder="Ví dụ: 24/12 • 2026" />
+          </label>
+          <label class="field field--full">
+            <span>Lời nhắn kèm ảnh (tùy chọn)</span>
+            <textarea id="upload-caption" rows="2" maxlength="220" placeholder="Viết vài dòng yêu thương cho khoảnh khắc này..."></textarea>
+          </label>
+          <label class="checkbox-field field--full">
+            <input type="checkbox" id="upload-pin-tree" checked />
+            <span>Treo ảnh này lên cây thông Giáng sinh luôn</span>
+          </label>
+        </div>
+
+        <p class="dialog-note">
+          Lưu ý nhỏ: Ảnh chọn ở đây chỉ lưu tạm trong trình duyệt trên máy bạn (IndexedDB). Khi muốn gửi link web lên GitHub Pages cho người yêu xem, bạn nhớ chép file ảnh vào thư mục <code>images/</code> và cập nhật <code>config.js</code> nhé.
+        </p>
+
+        <div class="dialog-footer">
+          <span class="upload-selected-count" id="upload-selected-count">Chưa chọn ảnh nào</span>
+          <div class="dialog-footer-actions">
+            <button type="button" class="btn btn-outline-dark btn-sm" data-close-upload>Hủy</button>
+            <button type="button" class="btn btn-crimson btn-sm" id="btn-save-upload" disabled>Thêm vào album</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HỘP THOẠI TẠO MÃ CONFIG.JS -->
+    <div class="modal dialog-modal" id="export-modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title" hidden>
+      <div class="modal-backdrop" data-close-export></div>
+      <div class="dialog-card dialog-card--wide">
+        <div class="dialog-header">
+          <div>
+            <h3 id="export-modal-title">Gắn ảnh vĩnh viễn vào trang web</h3>
+            <p class="dialog-sub">Dùng đoạn mã này khi đưa trang web lên GitHub Pages để gửi link cho cô ấy.</p>
+          </div>
+          <button type="button" class="icon-btn icon-btn--dark" id="btn-close-export" aria-label="Đóng hộp thoại">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <ol class="export-steps">
+          <li>Chép các file ảnh thật của hai bạn vào thư mục <code>images/</code> trong project.</li>
+          <li>Nhấn <strong>Sao chép mã</strong> bên dưới rồi thay thế phần <code>photos: [...]</code> trong file <code>config.js</code>.</li>
+          <li>Đưa code lên GitHub và bật <strong>GitHub Pages</strong> để nhận link gửi tặng người yêu.</li>
+        </ol>
+
+        <pre class="code-box"><code id="export-code-content"></code></pre>
+
+        <div class="dialog-footer">
+          <span class="copy-status" id="copy-status" aria-live="polite"></span>
+          <div class="dialog-footer-actions">
+            <button type="button" class="btn btn-outline-dark btn-sm" data-close-export>Đóng</button>
+            <button type="button" class="btn btn-crimson btn-sm" id="btn-copy-config">Sao chép mã</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thông báo nhanh (toast) -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="config.js"></script>
+    <script src="js/snow.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
