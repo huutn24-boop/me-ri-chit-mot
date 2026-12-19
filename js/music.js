@@ -15,9 +15,6 @@
   let unlocked = false;
   let mp3PlayPending = false;
   let listenersArmed = false;
-  let hintTimer = null;
-  let hintDelayTimer = null;
-  let audioUnlockedOnIOS = false;
 
   // Tần số nốt nhạc (C4–F5)
   const N = {
@@ -49,50 +46,7 @@
     [N.F4, 2.5], [N.R, 0.8]
   ];
 
-  const UNLOCK_EVENTS = ["pointerdown", "touchstart", "touchend", "click", "keydown"];
-
-  function showMusicHint() {
-    if (unlocked || hintTimer) return;
-    const toast = document.getElementById("toast");
-    if (!toast || !toast.hidden) return;
-    toast.dataset.source = "music";
-    toast.textContent = "Chạm vào màn hình để bật nhạc Giáng sinh ♪";
-    toast.hidden = false;
-    hintTimer = window.setTimeout(() => {
-      hintTimer = null;
-      if (toast.dataset.source === "music") {
-        toast.hidden = true;
-        delete toast.dataset.source;
-      }
-    }, 4500);
-  }
-
-  function scheduleMusicHint() {
-    if (unlocked || hintTimer || hintDelayTimer) return;
-    hintDelayTimer = window.setTimeout(() => {
-      hintDelayTimer = null;
-      if (unlocked) return;
-      if (useFallback && audioCtx && audioCtx.state === "running") return;
-      if (!useFallback && audioEl && !audioEl.paused) return;
-      showMusicHint();
-    }, 350);
-  }
-
-  function hideMusicHint() {
-    if (hintDelayTimer) {
-      clearTimeout(hintDelayTimer);
-      hintDelayTimer = null;
-    }
-    if (hintTimer) {
-      clearTimeout(hintTimer);
-      hintTimer = null;
-    }
-    const toast = document.getElementById("toast");
-    if (toast && toast.dataset.source === "music") {
-      toast.hidden = true;
-      delete toast.dataset.source;
-    }
-  }
+  const UNLOCK_EVENTS = ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown"];
 
   function armUnlockListeners() {
     if (listenersArmed) return;
@@ -112,7 +66,6 @@
 
   function markPlaying() {
     unlocked = true;
-    hideMusicHint();
     disarmUnlockListeners();
   }
 
@@ -131,6 +84,7 @@
           markPlaying();
           if (!loopTimer) scheduleMusicBox();
         } else {
+          unlocked = false;
           stopMusicBoxLoop();
           if (audioCtx.state !== "running" && !document.hidden) {
             armUnlockListeners();
@@ -142,14 +96,12 @@
   }
 
   function unlockSilentBuffer(ctx) {
-    if (audioUnlockedOnIOS) return;
     try {
       const buffer = ctx.createBuffer(1, 1, 22050);
       const source = ctx.createBufferSource();
       source.buffer = buffer;
       source.connect(ctx.destination);
       source.start(0);
-      audioUnlockedOnIOS = true;
     } catch (_) {}
   }
 
@@ -237,10 +189,6 @@
       return;
     }
 
-    if (!fromGesture) {
-      scheduleMusicHint();
-    }
-
     const resumePromise = ctx.resume();
     if (resumePromise && typeof resumePromise.then === "function") {
       resumePromise
@@ -296,10 +244,6 @@
 
     if (mp3PlayPending) return;
     mp3PlayPending = true;
-
-    if (!fromGesture) {
-      scheduleMusicHint();
-    }
 
     const playPromise = audioEl.play();
     if (playPromise && typeof playPromise.then === "function") {
