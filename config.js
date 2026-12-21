@@ -29,7 +29,7 @@ window.CHRISTMAS_CONFIG = {
   // Nếu muốn dùng bài hát riêng: chép file MP3 vào thư mục `audio/` rồi điền "audio/ten-bai.mp3".
   // Nếu để trống "", trang web sẽ dùng giai điệu hộp nhạc Giáng sinh dịu nhẹ tạo sẵn.
   musicUrl: "",
-  musicTitle: "Hộp nhạc Noel",
+  musicTitle: "Silent Night — Đêm Thánh Vô Cùng",
 
   // Nội dung lá thư Giáng sinh (có phong bì đóng dấu sáp vàng)
   letter: {
